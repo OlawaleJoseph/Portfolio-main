@@ -1,0 +1,18 @@
+.sprint { display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; }
+.intro { flex: 999 1 480px; min-width: 0; }
+.lede { max-width: 580px; margin-top: 20px; font-size: 18px; color: var(--body); }
+.founding {
+  max-width: 580px; margin-top: 24px; padding-left: 16px;
+  border-left: 3px solid var(--accent); font-size: 15px; color: var(--body);
+}
+
+.card {
+  flex: 1 1 360px; min-width: 0; padding: 28px;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+}
+.cardHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.price { font-family: var(--display); font-weight: 700; font-size: 44px; letter-spacing: -0.03em; line-height: 1; }
+.scope { margin-block: 8px 28px; }
+.scope li { position: relative; padding: 12px 0 12px 28px; border-bottom: 1px solid var(--line); }
+.scope li:last-child { border-bottom: 0; }
+.scope li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-text); font-weight: 600; }

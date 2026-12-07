@@ -1,4 +1,4 @@
-export type ServiceIcon = "bag" | "layers" | "layout" | "chart";
+export type ServiceIcon = "bag" | "layers" | "layout" | "chart" | "spark";
 
 export interface Service {
   icon: ServiceIcon;
@@ -58,4 +58,47 @@ export interface Site {
     intro: string;
     roles: Role[];
   };
+}
+
+/** One dated Shopify platform change, shown in the deadline strip. */
+export interface Deadline {
+  date: string;
+  /** ISO date, for <time dateTime>. */
+  iso: string;
+  title: string;
+  body: string;
+}
+
+/** The fixed-scope, fixed-price first engagement. */
+export interface Sprint {
+  name: string;
+  price: string;
+  duration: string;
+  summary: string;
+  scope: string[];
+  /** Offer for the first few clients, traded for permission to publish results. */
+  foundingOffer: string;
+}
+
+export type Severity = "high" | "medium" | "low";
+
+export interface Finding {
+  severity: Severity;
+  title: string;
+  /** What we saw, with the evidence. */
+  evidence: string;
+  /** What to do about it. */
+  fix: string;
+}
+
+/** An anonymised checkup of a real, public storefront. */
+export interface SampleReport {
+  store: string;
+  inspected: string;
+  method: string;
+  summary: { label: string; value: string }[];
+  scriptTags: { app: string; role: string; status: string }[];
+  findings: Finding[];
+  /** What a public-URL checkup can't see, stated plainly. */
+  limits: string[];
 }

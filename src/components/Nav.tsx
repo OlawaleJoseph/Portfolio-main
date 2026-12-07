@@ -13,7 +13,7 @@ const links = [
   { href: "/#services", label: "Services" },
   { href: "/#approach", label: "Approach" },
   { href: "/#stack", label: "Stack" },
-  { href: "/#team", label: "About" },
+  { href: "/ai-shopping", label: "AI shopping" },
 ];
 
 export function Nav() {

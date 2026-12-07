@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CheckupList } from "@/components/Checkup";
+import { Deadlines } from "@/components/Deadlines";
 import { LeadForm } from "@/components/LeadForm";
-import { checkupItems, site } from "@/content/site";
+import { checkupItems, deadlines, site } from "@/content/site";
 import styles from "./page.module.css";
 
 const description =
@@ -28,12 +30,24 @@ export default function CheckupPage() {
         <h2 className={styles.checksTitle}>What we check</h2>
         <CheckupList items={checkupItems} />
         <p className={`muted ${styles.small}`}>
-          We only need your public store URL, not admin access. You&apos;ll hear from us {site.replyTime}.
+          We only need your public store URL, not admin access. You&apos;ll hear from us {site.replyTime}.{" "}
+          <Link href="/checkup/sample" className={styles.link}>
+            See a real sample report →
+          </Link>
         </p>
       </div>
 
       <div className={styles.formWrap}>
         <LeadForm form="checkup" />
+      </div>
+
+      <div className={styles.deadlines}>
+        <h2 className={styles.checksTitle}>Other Shopify dates in 2027</h2>
+        <p className={`muted ${styles.small}`}>
+          March 1 isn&apos;t the only change. If an agency built a custom app for your store, these apply too, and
+          we check for them in the same report.
+        </p>
+        <Deadlines items={deadlines} />
       </div>
     </section>
   );

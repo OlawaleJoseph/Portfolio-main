@@ -39,6 +39,8 @@
 .lede { margin-top: 24px; max-width: 620px; font-size: 20px; color: var(--body); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .note { margin-top: 16px; max-width: 560px; font-size: 15px; color: var(--muted); }
+.noteLink { color: var(--text); font-weight: 500; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.noteLink:hover { color: var(--accent-text); border-color: currentColor; }
 
 .card {
   flex: 1 1 340px; min-width: 0;
