@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { publishedTeardowns } from "@/content/teardowns";
 import { Logo } from "./Logo";
 import { SectionLink } from "./SectionLink";
 import { ThemeToggle } from "./ThemeToggle";
@@ -14,6 +15,8 @@ const links = [
   { href: "/#approach", label: "Approach" },
   { href: "/#stack", label: "Stack" },
   { href: "/ai-shopping", label: "AI shopping" },
+  // Shown once at least one teardown has been reviewed and published.
+  ...(publishedTeardowns.length ? [{ href: "/teardowns", label: "Teardowns" }] : []),
 ];
 
 export function Nav() {

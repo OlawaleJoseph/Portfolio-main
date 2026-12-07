@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Findings } from "@/components/Findings";
 import { sampleReport as r } from "@/content/sample-report";
 import styles from "./page.module.css";
 
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/checkup/sample" },
   openGraph: { title: "Sample Shopify script-tag checkup", description, url: "/checkup/sample" },
 };
-
-const severityLabel = { high: "Fix before March 1", medium: "Worth fixing", low: "Housekeeping" } as const;
 
 export default function SampleReportPage() {
   return (
@@ -56,25 +55,7 @@ export default function SampleReportPage() {
       </div>
 
       <h2 className={styles.h2}>Findings</h2>
-      <ol className={styles.findings}>
-        {r.findings.map((f, i) => (
-          <li key={f.title} className={styles.finding}>
-            <div className={styles.findingHead}>
-              <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={styles.severity} data-severity={f.severity}>
-                {severityLabel[f.severity]}
-              </span>
-            </div>
-            <h3 className={styles.findingTitle}>{f.title}</h3>
-            <p>
-              <strong>What we saw.</strong> {f.evidence}
-            </p>
-            <p>
-              <strong>The fix.</strong> {f.fix}
-            </p>
-          </li>
-        ))}
-      </ol>
+      <Findings items={r.findings} />
 
       <h2 className={styles.h2}>What a public checkup can&apos;t see</h2>
       <ul className={styles.limits}>

@@ -19,19 +19,6 @@
 .table tr:last-child td { border-bottom: 0; }
 .table td:first-child { font-weight: 600; white-space: nowrap; }
 
-.findings { display: grid; gap: 16px; }
-.finding { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.finding p { margin-top: 10px; color: var(--body); }
-.finding strong { color: var(--text); font-weight: 600; }
-.findingHead { display: flex; align-items: center; gap: 12px; }
-.num { font-family: var(--mono); font-size: 14px; color: var(--accent-text); }
-.severity {
-  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
-}
-.severity[data-severity="high"] { border-color: var(--text); color: var(--text); font-weight: 500; }
-.findingTitle { margin-top: 12px; font-family: var(--display); font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
-
 .limits { display: grid; gap: 10px; padding-left: 20px; list-style: disc; color: var(--body); }
 
 .cta {
@@ -40,7 +27,3 @@
   background: var(--panel); color: var(--panel-text);
 }
 .cta p { max-width: 480px; font-size: 18px; }
-
-@media (max-width: 720px) {
-  .finding { padding: 20px; }
-}

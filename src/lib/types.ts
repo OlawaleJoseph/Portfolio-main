@@ -102,3 +102,18 @@ export interface SampleReport {
   /** What a public-URL checkup can't see, stated plainly. */
   limits: string[];
 }
+
+/** A public, dated, anonymised teardown of a real store, built from what its storefront loads. */
+export interface Teardown {
+  slug: string;
+  /** A description, never the brand: "A US menswear brand". */
+  name: string;
+  category: string;
+  inspected: string;
+  /** Drafts render in development only, until reviewed. */
+  draft: boolean;
+  headline: string;
+  stats: { label: string; value: string }[];
+  findings: Finding[];
+  takeaway: string;
+}
