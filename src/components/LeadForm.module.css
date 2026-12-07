@@ -4,6 +4,7 @@
   --f-field: var(--surface);
   --f-line: var(--line);
   --f-focus: var(--accent-text);
+  --f-menu: var(--surface);
   --f-error: #b3400b;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
   max-width: 720px;
@@ -14,7 +15,9 @@
   --f-field: color-mix(in srgb, var(--panel-text) 6%, transparent);
   --f-line: var(--panel-border);
   --f-focus: var(--panel-accent);
+  --f-menu: var(--panel);
   --f-error: #fdba74;
+  color-scheme: dark;
 }
 :global([data-theme="dark"]) .form { --f-error: #fdba74; }
 .panel :global(.btn) { background: var(--panel-accent); border-color: var(--panel-accent); color: var(--panel); }
@@ -31,9 +34,52 @@
   font: inherit; font-size: 16px;
 }
 .row textarea { resize: vertical; }
-.row select option { color: #101814; background: #ffffff; }
 .row input:focus-visible, .row select:focus-visible, .row textarea:focus-visible {
   outline: 2px solid var(--f-focus); outline-offset: 1px;
+}
+.row input, .row textarea, .row select { transition: border-color 0.15s, background-color 0.15s; }
+.row input:hover, .row textarea:hover, .row select:hover { border-color: var(--f-muted); }
+
+/* Dropdowns: our own chevron, and a muted "Choose one" until something is picked. */
+.row select {
+  appearance: none; cursor: pointer; padding-right: 44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--f-muted) 50%),
+    linear-gradient(135deg, var(--f-muted) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.row select:has(option[value=""]:checked) { color: var(--f-muted); }
+.row select option { color: var(--f-text); background: var(--f-menu); }
+
+/* Where the browser lets us style the open list too (Chromium), match it to the form. */
+@supports (appearance: base-select) {
+  .row select, .row select::picker(select) { appearance: base-select; }
+  .row select { display: flex; align-items: center; background-image: none; padding-right: 16px; }
+  .row select::picker-icon {
+    content: ""; width: 10px; height: 6px; margin-left: auto;
+    background: var(--f-muted); clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: rotate 0.2s var(--ease-out);
+  }
+  .row select:open::picker-icon { rotate: 180deg; }
+  .row select:open { border-color: var(--f-focus); }
+  .row select::picker(select) {
+    margin-block: 6px; padding: 6px;
+    border: 1px solid var(--f-line); border-radius: 12px;
+    background: var(--f-menu); color: var(--f-text);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.22);
+  }
+  .row select option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 8px; cursor: pointer; background: transparent;
+  }
+  .row select option[value=""] { display: none; }
+  .row select option:hover, .row select option:focus-visible {
+    outline: none; background: color-mix(in srgb, var(--f-focus) 16%, transparent);
+  }
+  .row select option:checked { font-weight: 600; }
+  .row select option::checkmark { order: 1; margin-left: auto; color: var(--f-focus); }
 }
 
 .submit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
