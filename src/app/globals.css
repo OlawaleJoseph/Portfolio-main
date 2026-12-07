@@ -89,6 +89,8 @@ section[id] { scroll-margin-top: 72px; }
 .muted { color: var(--muted); }
 
 /* Buttons */
+/* Native buttons default to the arrow cursor; every clickable control should show a pointer. */
+button:not(:disabled), select:not(:disabled), [role="button"] { cursor: pointer; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 15px 27px; border-radius: 999px;

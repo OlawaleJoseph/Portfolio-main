@@ -53,7 +53,7 @@
 }
 .menu a:active { color: var(--accent-text); }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .link { display: none; }
   .burger { display: inline-flex; }
   .links { gap: 10px; }
@@ -61,6 +61,6 @@
 @media (max-width: 420px) {
   .cta { display: none; }
 }
-@media (min-width: 901px) {
+@media (min-width: 1001px) {
   .menu { display: none; }
 }

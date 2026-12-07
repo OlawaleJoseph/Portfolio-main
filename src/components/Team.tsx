@@ -6,18 +6,19 @@ export function Team({ founder }: { founder: Site["founder"] }) {
   return (
     <div className={styles.team}>
       <div className={styles.profile}>
-        <div className={styles.photo}>
-          {founder.photo ? (
-            <Image src={founder.photo} alt={founder.name} fill sizes="(max-width: 720px) 100vw, 360px" />
-          ) : (
+        {founder.photo ? (
+          // Source is a 300×300 circular cut-out, so show it round and never larger than that.
+          <Image src={founder.photo} alt={founder.name} width={240} height={240} className={styles.portrait} />
+        ) : (
+          <div className={styles.photo}>
             <span aria-hidden="true">
               {founder.name
                 .split(" ")
                 .map((w) => w[0])
                 .join("")}
             </span>
-          )}
-        </div>
+          </div>
+        )}
         <div>
           <h2 className={styles.name}>{founder.name}</h2>
           <p className="muted">{founder.role}</p>

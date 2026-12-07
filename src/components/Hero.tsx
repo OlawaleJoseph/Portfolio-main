@@ -35,7 +35,12 @@ export function Hero({ site }: { site: Site }) {
             </SectionLink>
           )}
         </div>
-        <p className={styles.note}>{site.cutoffNote}</p>
+        <p className={styles.note}>
+          {site.cutoffNote}{" "}
+          <Link href="/checkup/sample" className={styles.noteLink}>
+            See a real sample checkup →
+          </Link>
+        </p>
       </div>
 
       <aside className={styles.card} aria-label="Studio at a glance">

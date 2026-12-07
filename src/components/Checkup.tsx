@@ -26,9 +26,14 @@ export function CheckupTeaser({ items }: { items: string[] }) {
           what still relies on script tags, what each one costs you in speed, and what to do about it. It&apos;s free,
           and you don&apos;t need to get on a call.
         </p>
-        <Link href="/checkup" className="btn">
-          Get my free script-tag checkup
-        </Link>
+        <div className={styles.actions}>
+          <Link href="/checkup" className="btn">
+            Get my free script-tag checkup
+          </Link>
+          <Link href="/checkup/sample" className={styles.sample}>
+            See a real sample report →
+          </Link>
+        </div>
       </div>
       <div className={styles.checks}>
         <h3 className={styles.checksTitle}>What we check</h3>

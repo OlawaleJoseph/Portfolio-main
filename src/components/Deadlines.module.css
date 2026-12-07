@@ -1,0 +1,7 @@
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; border-top: 2px solid var(--text); }
+.item {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 20px 20px 4px 0; font-size: 15px;
+}
+.date { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
+.title { font-weight: 600; font-size: 16px; }

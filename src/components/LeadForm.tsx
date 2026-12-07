@@ -4,11 +4,13 @@ import { track } from "@vercel/analytics";
 import Link from "next/link";
 import { useActionState, useEffect, useSyncExternalStore } from "react";
 import { submitLead, type LeadState } from "@/app/actions";
-import { site } from "@/content/site";
+import { site, sprint } from "@/content/site";
 import styles from "./LeadForm.module.css";
 
 const needs = [
   "Free script-tag checkup",
+  `${sprint.name} (${sprint.price})`,
+  "AI shopping readiness",
   "Theme rebuild",
   "App & script-tag cleanup",
   "Conversion optimisation",

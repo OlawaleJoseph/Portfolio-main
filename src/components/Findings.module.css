@@ -1,0 +1,16 @@
+.findings { display: grid; gap: 16px; }
+.finding { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.finding p { margin-top: 10px; color: var(--body); }
+.finding strong { color: var(--text); font-weight: 600; }
+.head { display: flex; align-items: center; gap: 12px; }
+.num { font-family: var(--mono); font-size: 14px; color: var(--accent-text); }
+.severity {
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted);
+}
+.severity[data-severity="high"] { border-color: var(--text); color: var(--text); font-weight: 500; }
+.title { margin-top: 12px; font-family: var(--display); font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+
+@media (max-width: 720px) {
+  .finding { padding: 20px; }
+}

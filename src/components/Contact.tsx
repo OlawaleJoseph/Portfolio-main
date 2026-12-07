@@ -6,7 +6,7 @@ import styles from "./Contact.module.css";
 export function Contact({ site }: { site: Site }) {
   return (
     <>
-      <p className={`eyebrow ${styles.eyebrow}`}>05 — Contact</p>
+      <p className={`eyebrow ${styles.eyebrow}`}>04 — Contact</p>
       <h2 className={styles.title}>Tell us about your store.</h2>
       <p className={styles.lede}>
         A few details is enough. You&apos;ll hear back {site.replyTime} from the engineer who&apos;d do the work, with
@@ -27,12 +27,6 @@ export function Contact({ site }: { site: Site }) {
             Or book a call
           </TrackedLink>
         )}
-        <p className={styles.emailLine}>
-          Prefer email? Write to{" "}
-          <TrackedLink event="email_clicked" href={`mailto:${site.email}`} className={styles.email}>
-            {site.email}
-          </TrackedLink>
-        </p>
       </div>
     </>
   );
