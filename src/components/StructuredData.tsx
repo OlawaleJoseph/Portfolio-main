@@ -41,7 +41,8 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
-      url: siteUrl,
+      // Google takes the search-result site name from this node; it must point at the homepage.
+      url: `${siteUrl}/`,
       name: site.name,
       publisher: { "@id": orgId },
     },

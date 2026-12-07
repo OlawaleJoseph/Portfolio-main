@@ -8,7 +8,7 @@
   border-radius: var(--radius); background: var(--placeholder); border: 1px dashed var(--placeholder-line);
   font-family: var(--display); font-weight: 700; font-size: 72px; letter-spacing: -0.04em; color: var(--muted);
 }
-.photo img { object-fit: cover; }
+.portrait { display: block; width: 100%; max-width: 240px; height: auto; border-radius: 50%; }
 .socials { display: flex; gap: 20px; margin-top: 12px; font-size: 15px; font-weight: 500; }
 .socials a { display: inline-block; padding-block: 8px; border-bottom: 1px solid var(--line); }
 .socials a:hover { color: var(--accent-text); border-color: currentColor; }
